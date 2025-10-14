@@ -9,18 +9,19 @@ from . import transforms as t
 
 def fetch(args):
     noises_root = args.datadir
+    show_progress = args.progress_bar
 
     # prepare work dir
     os.makedirs(noises_root, exist_ok=True)
 
     # fetch pricing root for aws
     files = [(env.PRICE_ROOT, data.nr_path(noises_root, "root.json"))]
-    asyncio.run(download.fetch_filepairs(files))
+    asyncio.run(download.fetch_filepairs(files, show_progress=show_progress))
 
     # load pricing for all aws services
     root_path = data.nr_path(noises_root, "root.json")
     files = data.service_pairs(noises_root, root_path)
-    asyncio.run(download.fetch_filepairs(files))
+    asyncio.run(download.fetch_filepairs(files, show_progress=show_progress))
 
     return files
 
@@ -78,6 +79,12 @@ def init_parsers(parsers):
         "--datadir",
         default=env.NOISES_ROOT,
         help="Directory path to store price data",
+    )
+    fetch_parser.add_argument(
+        "--progress-bar",
+        action="store_true",
+        default=False,
+        help="Show progress bar during download",
     )
 
     # load
