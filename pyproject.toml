@@ -16,6 +16,7 @@ dependencies = [
     "json_stream",
     "aiohttp",
     "aiodns",
+    "tqdm",
 ]
 
 [project.scripts]
